@@ -1,0 +1,12 @@
+{
+  "name": "@viq/vex-ir",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@viq/vex-gen2": "workspace:*"
+  }
+}

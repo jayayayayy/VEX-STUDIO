@@ -1,0 +1,15 @@
+{
+  "name": "@viq/platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "dependencies": {
+    "@viq/project-core": "workspace:*",
+    "idb": "^8.0.4",
+    "valibot": "^1.5.0"
+  }
+}

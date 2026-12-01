@@ -1,0 +1,42 @@
+import type { BuiltinTheme } from '../builtin';
+
+const theme: BuiltinTheme = {
+  format: 'viq-theme',
+  formatVersion: 1,
+  id: 'high-contrast',
+  name: 'High Contrast',
+  appearance: 'dark',
+  app: {
+    background: '#000000',
+    surface: '#000000',
+    surfaceElevated: '#0a0a0a',
+    surfaceSunken: '#000000',
+    foreground: '#ffffff',
+    foregroundMuted: '#e0e0e0',
+    accent: '#6fc3ff',
+    accentForeground: '#000000',
+    border: '#ffffff',
+    focus: '#ffd400',
+    success: '#5cff9d',
+    warning: '#ffd400',
+    error: '#ff8a93',
+    info: '#6fc3ff',
+  },
+  editor: {
+    'editor.background': '#000000',
+    'editor.foreground': '#ffffff',
+    'editor.selection': '#0050a8',
+    'editor.cursor': '#ffd400',
+    'editor.lineNumber': '#e0e0e0',
+    'editor.activeLine': '#1a1a1a',
+    'syntax.keyword': '#6fc3ff',
+    'syntax.string': '#5cff9d',
+    'syntax.number': '#ffd400',
+    'syntax.comment': '#c8c8c8',
+    'syntax.function': '#e2b8ff',
+    'syntax.variable': '#ffffff',
+    'syntax.operator': '#ffffff',
+    'syntax.type': '#7df3f9',
+  },
+};
+export default theme;

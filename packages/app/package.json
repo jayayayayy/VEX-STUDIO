@@ -1,0 +1,31 @@
+{
+  "name": "@viq/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./styles.css": "./src/styles.css",
+    "./editor-probe": "./src/editor/probe.ts",
+    "./blocks-probe": "./src/blocks/probe.ts"
+  },
+  "dependencies": {
+    "@viq/blocks-engine": "workspace:*",
+    "@viq/flow-engine": "workspace:*",
+    "@viq/platform": "workspace:*",
+    "@viq/project-core": "workspace:*",
+    "@viq/themes": "workspace:*",
+    "@viq/vex-events": "workspace:*",
+    "@viq/vex-gen2": "workspace:*",
+    "@viq/vex-ir": "workspace:*",
+    "@xyflow/react": "^12.12.1",
+    "blockly": "^13.4.0",
+    "lucide-react": "^1.70.0",
+    "monaco-editor": "^0.57.0",
+    "pinyin-pro": "^3.29.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "valibot": "^1.5.0",
+    "zustand": "^5.1.0"
+  }
+}

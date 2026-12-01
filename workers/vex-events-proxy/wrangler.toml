@@ -1,0 +1,13 @@
+# VEX IQ Studio — VEX Events proxy.
+# Deploy: see README.md in this folder.
+name = "vex-iq-studio-events"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+[vars]
+# Browser origins allowed to use the proxy (comma-separated). Add your
+# deployed web app's address here, e.g. "https://studio.example.com".
+ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:5174,http://localhost:4173,http://localhost:4180,tauri://localhost,http://tauri.localhost,https://tauri.localhost"
+
+# The VEX Events key is a secret, never in this file:
+#   pnpm --filter @viq/vex-events-proxy secret

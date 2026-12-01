@@ -1,0 +1,9 @@
+dist
+target
+pnpm-lock.yaml
+apps/desktop/src-tauri/gen
+apps/desktop/src-tauri/icons
+.claude
+dist-e2e
+.wrangler
+.dev.vars

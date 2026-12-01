@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-e2e/
+target/
+apps/desktop/src-tauri/gen/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+# Local build settings and secrets (the shared VEX Events key lives here)
+.env.local
+.env.*.local
+workers/*/.dev.vars
+workers/*/.wrangler/
+
+# Local tool settings, and projects the app saved inside this folder
+.claude/
+/VEX IQ Studio/

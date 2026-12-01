@@ -1,0 +1,14 @@
+{
+  "name": "@viq/flow-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@viq/blocks-engine": "workspace:*",
+    "@viq/vex-ir": "workspace:*",
+    "valibot": "^1.5.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@viq/blocks-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@viq/vex-ir": "workspace:*",
+    "valibot": "^1.5.0"
+  },
+  "devDependencies": {
+    "@viq/vex-gen2": "workspace:*"
+  }
+}

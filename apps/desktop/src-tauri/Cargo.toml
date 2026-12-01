@@ -1,0 +1,30 @@
+[package]
+name = "vex-iq-studio"
+version = "0.1.0"
+description = "A lightweight programming environment for VEX IQ (2nd gen) robots"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "vex_iq_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+# Required by the generated app context when plugin configuration is present.
+serde_json = "1"
+
+# Optimise the release binary for size.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
