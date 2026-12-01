@@ -5641,6 +5641,131 @@ button.value.egg-version {
   margin: 1rem 0 0.5rem;
 }
 
+/* ── Liquid Glass ──────────────────────────────────────────────────────── */
+/* The navigation layer (sidebar, toolbar, menus, dialogs) is glass; pages and
+   code stay solid so they are easy to read. On macOS the system draws real
+   glass behind the see-through sidebar column. */
+:root[data-glass='on'] {
+  --glass-blur: blur(26px) saturate(190%);
+  --glass-fill: color-mix(in srgb, var(--viq-surface-elevated) 52%, transparent);
+  --glass-panel: color-mix(in srgb, var(--viq-surface-sunken) 46%, transparent);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 0 1px rgb(255 255 255 / 0.09);
+  --glass-float: 0 6px 24px rgb(0 0 0 / 0.26);
+  --glass-gap: 0.5rem;
+  --radius-sm: 0.5rem;
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+}
+:root[data-glass='on'][data-appearance='light'] {
+  --glass-fill: rgb(255 255 255 / 0.55);
+  --glass-panel: color-mix(in srgb, var(--viq-surface-sunken) 50%, transparent);
+  --glass-edge:
+    inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    0 0 0 1px rgb(15 20 30 / 0.08);
+  --glass-float: 0 6px 24px rgb(20 30 50 / 0.12);
+}
+
+/* Without a see-through window, a soft wash gives the glass something to bend. */
+:root[data-glass='on'] .window {
+  background:
+    radial-gradient(
+      40rem 30rem at 0% 0%,
+      color-mix(in srgb, var(--viq-accent) 34%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      30rem 28rem at 0% 100%,
+      color-mix(in srgb, var(--viq-info) 26%, transparent),
+      transparent 70%
+    ),
+    var(--viq-background);
+}
+:root[data-glass-window='true'] body,
+:root[data-glass-window='true'] .window {
+  background: transparent;
+}
+:root[data-glass='on'] .content {
+  background: var(--viq-background);
+}
+
+/* The sidebar floats as one panel, with the traffic lights inside it. */
+:root[data-glass='on'] .sidebar {
+  border-radius: var(--radius-lg);
+  background: var(--glass-panel);
+  box-shadow: var(--glass-edge), var(--glass-float);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+/* With real glass behind the window, the panel needs only a light tint. */
+:root[data-glass-window='true'] .sidebar {
+  background: color-mix(in srgb, var(--viq-surface-sunken) 22%, transparent);
+}
+:root[data-glass='on'] .sidebar-slot > .sidebar {
+  width: calc(var(--sidebar-width) - 2 * var(--glass-gap));
+  height: calc(100% - 2 * var(--glass-gap));
+  margin: var(--glass-gap);
+}
+:root[data-glass='on'] .sidebar-head {
+  height: calc(var(--toolbar-h) - var(--glass-gap));
+}
+:root[data-glass='on'][data-titlebar='overlay'] .sidebar-head {
+  padding-left: calc(0.875rem + var(--traffic-inset) - var(--glass-gap));
+}
+:root[data-glass='on'] .resizer {
+  background: transparent;
+}
+
+/* Content scrolls under a clear toolbar, whose controls are glass capsules. */
+:root[data-glass='on'] .toolbar {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--viq-background) 80%, transparent),
+    color-mix(in srgb, var(--viq-background) 45%, transparent)
+  );
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+:root[data-glass='on'] .toolbar :is(.search-field, select, .btn) {
+  border-color: transparent;
+  border-radius: 999px;
+  background-color: var(--glass-fill);
+  box-shadow: var(--glass-edge);
+}
+
+/* Buttons and switches between choices take the capsule shape. */
+:root[data-glass='on'] :is(.btn, .segmented, .segment, .seg-indicator) {
+  border-radius: 999px;
+}
+
+/* Floating surfaces are thicker glass, so their text stays clear. */
+:root[data-glass='on'] :is(.menu, .dialog, .palette, .toast) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--viq-surface-elevated) 70%, transparent);
+  box-shadow: var(--glass-edge), var(--shadow-lg);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+}
+:root[data-glass='on'] .menu-item {
+  border-radius: var(--radius-sm);
+}
+:root[data-glass='on'] .backdrop {
+  background: rgb(0 0 0 / 0.24);
+}
+
+/* A narrow window floats the sidebar over the page, so it needs more body. */
+@media (max-width: 860px) {
+  :root[data-glass='on'] .sidebar {
+    background: color-mix(in srgb, var(--viq-surface-sunken) 80%, transparent);
+  }
+  :root[data-glass='on'] .sidebar-slot > .sidebar {
+    width: min(var(--sidebar-width), calc(100vw - 3rem));
+    height: auto;
+  }
+  :root[data-glass='on'] .window[data-sidebar='hidden'] .sidebar-slot > .sidebar {
+    transform: translateX(calc(-104% - var(--glass-gap)));
+  }
+}
+
 /* Read by screen readers, not shown. */
 .sr-only {
   position: absolute;

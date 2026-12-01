@@ -403,6 +403,16 @@ export function Main() {
             onChange={(seasonalThemes) => updateSettings({ seasonalThemes, seasonSkipped: '' })}
           />
         </Row>
+        <Row
+          label="Liquid Glass"
+          hint="A glass sidebar, toolbar and menus. Stays solid with High Contrast, or when your system asks for less transparency or more contrast."
+        >
+          <Switch
+            label="Liquid Glass"
+            checked={s.liquidGlass}
+            onChange={(liquidGlass) => updateSettings({ liquidGlass })}
+          />
+        </Row>
         <Row label="Interface density">
           <Segmented
             label="Interface density"

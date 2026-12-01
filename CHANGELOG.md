@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added — Liquid Glass
+
+- A floating glass **sidebar**, glass toolbar controls, menus, dialogs and notices, with capsule buttons. Pages and code stay solid. On macOS 26 the system’s Liquid Glass shows behind the window (older macOS uses its sidebar material); on the web it is drawn by the page.
+- **Settings › Appearance › Liquid Glass** turns it off. It also stays solid with the High Contrast theme, or when the system asks for less transparency or more contrast.
+- A layered **Liquid Glass app icon** for macOS 26 (`icons/AppIcon.icon`, compiled by `scripts/build-icon.py` into `icons/Assets.car`); older systems keep the previous icon.
+- The macOS window is see-through, which uses Tauri’s macOS private API, so that build is not suitable for the Mac App Store.
+
 ### Changed — Score Calculator and timer sounds
 
 - **Score Calculator** redrawn: a blue and a red pyramid with a step button beside each level and its Floor Goal, the two L4 Goals under them, a large score and each colour’s points. The artwork is our own.

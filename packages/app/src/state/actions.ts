@@ -176,6 +176,35 @@ async function applyThemeById(id: string): Promise<void> {
   applyTheme(theme);
   set({ theme });
   measure('theme-switch', started);
+  void applyGlass();
+}
+
+/** System choices under which surfaces stay solid. */
+export const SOLID_QUERIES = ['(prefers-reduced-transparency: reduce)', '(prefers-contrast: more)'];
+
+let glassRun = 0;
+
+/**
+ * Turns Liquid Glass on or off to match the setting, the theme in use and the
+ * system's accessibility choices.
+ */
+export async function applyGlass(): Promise<void> {
+  const { settings, theme } = get();
+  if (!theme) return;
+  const on =
+    settings.liquidGlass &&
+    theme.id !== 'high-contrast' &&
+    !SOLID_QUERIES.some((q) => globalThis.matchMedia?.(q).matches);
+  const root = document.documentElement;
+  root.dataset.glass = on ? 'on' : 'off';
+  // Solid again before the material goes, so nothing shows through in between.
+  if (!on) delete root.dataset.glassWindow;
+  const run = ++glassRun;
+  // Where the window cannot show glass, it keeps its solid background.
+  const through = await (platform.windowGlass?.(on, theme.appearance).catch(() => false) ?? false);
+  if (run !== glassRun) return;
+  if (on && through) root.dataset.glassWindow = 'true';
+  else delete root.dataset.glassWindow;
 }
 
 /** Loads settings and applies the theme. Runs before the first render. */
@@ -216,6 +245,7 @@ export function updateSettings(patch: Partial<Settings>): void {
   const settings = parseSettings(JSON.stringify({ ...prev, ...patch }));
   set({ settings });
   applyPreferences(settings);
+  if (settings.liquidGlass !== prev.liquidGlass) void applyGlass();
   // Re-apply when another theme is chosen, or when the imported theme in use was edited in place.
   const inUse = (st: Settings) =>
     JSON.stringify(customThemesOf(st).find((t) => t.id === effectiveThemeId(st)));
@@ -272,6 +302,7 @@ export async function previewTheme(theme: ThemeFile): Promise<void> {
   if (seq !== previewSeq) return; // a newer edit arrived while this one loaded
   applyTheme(resolved);
   set({ theme: resolved });
+  void applyGlass();
 }
 
 /** Goes back to the saved theme after a preview. */

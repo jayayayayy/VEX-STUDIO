@@ -53,6 +53,12 @@ export interface Platform {
   /** Lets the user pick one file to read. Resolves null if cancelled. */
   importFile(extensions: string[]): Promise<PickedFile | null>;
   openExternal(url: string): Promise<void>;
+  /**
+   * Desktop only: puts the system's glass material behind the window, or takes
+   * it away, and matches the window to light or dark. Resolves true when the
+   * window can now show what is behind it.
+   */
+  windowGlass?(on: boolean, appearance: 'light' | 'dark'): Promise<boolean>;
 }
 
 /** Only https links to known documentation hosts may be opened from the app. */

@@ -1,3 +1,4 @@
+import { Effect, EffectState, getCurrentWindow } from '@tauri-apps/api/window';
 import { open, save } from '@tauri-apps/plugin-dialog';
 import {
   BaseDirectory,
@@ -93,6 +94,21 @@ function createConfigStore(file = 'settings.json'): KeyValueStore {
   };
 }
 
+/** Liquid Glass on macOS 26 and later; the sidebar material on older versions. */
+async function windowGlass(on: boolean, appearance: 'light' | 'dark'): Promise<boolean> {
+  const win = getCurrentWindow();
+  await win.setTheme(appearance);
+  if (!on) {
+    await win.clearEffects();
+    return false;
+  }
+  await win.setEffects({
+    effects: [Effect.LiquidGlassRegular, Effect.Sidebar],
+    state: EffectState.FollowsWindowActiveState,
+  });
+  return true;
+}
+
 export function createDesktopPlatform(): Platform {
   return {
     kind: 'desktop',
@@ -123,5 +139,7 @@ export function createDesktopPlatform(): Platform {
       if (!isAllowedExternalUrl(url)) throw new Error('Blocked link to an unknown site.');
       await openUrl(url);
     },
+    // Only the macOS window is see-through (tauri.macos.conf.json).
+    ...(/Mac/.test(navigator.userAgent) ? { windowGlass } : {}),
   };
 }

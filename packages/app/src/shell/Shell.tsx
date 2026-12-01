@@ -11,6 +11,8 @@ import { findCommandForEvent, formatShortcut } from '../commands';
 import { mark } from '../perf';
 import {
   NARROW_QUERY,
+  SOLID_QUERIES,
+  applyGlass,
   flushDraft,
   navigate,
   report,
@@ -260,12 +262,16 @@ export function Shell() {
     window.addEventListener('unhandledrejection', onRejection);
     document.addEventListener('visibilitychange', onHidden);
     motion?.addEventListener?.('change', onMotion);
+    const solid = SOLID_QUERIES.map((q) => window.matchMedia?.(q));
+    const onSolid = () => void applyGlass();
+    for (const mq of solid) mq?.addEventListener?.('change', onSolid);
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('hashchange', syncFromHash);
       window.removeEventListener('unhandledrejection', onRejection);
       document.removeEventListener('visibilitychange', onHidden);
       motion?.removeEventListener?.('change', onMotion);
+      for (const mq of solid) mq?.removeEventListener?.('change', onSolid);
     };
   }, []);
 

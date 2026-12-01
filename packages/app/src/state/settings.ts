@@ -46,6 +46,8 @@ const fields = {
   seasonalThemes: v.boolean(),
   /** A season skipped by choosing another theme during it, e.g. "christmas-2026". */
   seasonSkipped: v.pipe(v.string(), v.maxLength(40)),
+  /** A glass sidebar, toolbar and menus (the system's Liquid Glass on macOS). */
+  liquidGlass: v.boolean(),
   myTeams: v.pipe(v.array(v.pipe(v.string(), v.regex(/^\d{1,6}[A-Z]?$/))), v.maxLength(20)),
 };
 
@@ -71,6 +73,7 @@ export const DEFAULT_SETTINGS: Settings = {
   pinyinNames: false,
   seasonalThemes: true,
   seasonSkipped: '',
+  liquidGlass: true,
   myTeams: [],
 };
 
