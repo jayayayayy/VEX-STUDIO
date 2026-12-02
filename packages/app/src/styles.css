@@ -5680,9 +5680,13 @@ button.value.egg-version {
     ),
     var(--viq-background);
 }
-:root[data-glass-window='true'] body,
-:root[data-glass-window='true'] .window {
+:root[data-glass-window='true'] body {
   background: transparent;
+}
+/* The system glass shows through, tinted with the theme's own colour so the
+   space around the sidebar is not a blank grey or black. */
+:root[data-glass-window='true'] .window {
+  background: color-mix(in srgb, var(--viq-background) 82%, transparent);
 }
 :root[data-glass='on'] .content {
   background: var(--viq-background);
@@ -5698,7 +5702,7 @@ button.value.egg-version {
 }
 /* With real glass behind the window, the panel needs only a light tint. */
 :root[data-glass-window='true'] .sidebar {
-  background: color-mix(in srgb, var(--viq-surface-sunken) 22%, transparent);
+  background: color-mix(in srgb, var(--viq-surface) 62%, transparent);
 }
 :root[data-glass='on'] .sidebar-slot > .sidebar {
   width: calc(var(--sidebar-width) - 2 * var(--glass-gap));
